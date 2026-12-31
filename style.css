@@ -1,0 +1,38 @@
+/* Basic reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: Arial, sans-serif; background: #f3f7f2; color: #1f2d1f; }
+header { background: #2e7d32; color: white; text-align: center; padding: 24px 16px; }
+main { max-width: 900px; margin: auto; padding: 16px; }
+
+.box { background: white; padding: 16px; border-radius: 10px; margin-bottom: 16px; }
+h2 { font-size: 18px; margin-bottom: 10px; }
+
+/* Forms: items sit side by side and wrap on small screens */
+form, .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+input, select, button { padding: 9px; font-size: 14px; border: 1px solid #bbb; border-radius: 6px; }
+button { background: #2e7d32; color: white; border: none; cursor: pointer; }
+button.delete { background: #c62828; }
+
+#profileText { margin-top: 8px; }
+#message { font-weight: bold; margin-bottom: 12px; }
+#message.error { color: #c62828; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.stats div { background: white; border-radius: 10px; padding: 12px; text-align: center; font-size: 13px; }
+.stats strong { display: block; font-size: 24px; color: #2e7d32; }
+
+/* Food cards */
+#foodList { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.card { background: white; border-radius: 10px; padding: 14px; border-top: 6px solid #2e7d32; }
+.card p { margin: 6px 0; font-size: 14px; }
+.card input { width: 90px; margin-right: 6px; }
+.card button { margin-top: 4px; }
+
+/* Top border colour shows the status */
+.card.Reserved { border-color: #ef6c00; }
+.card.Collected { border-color: #1565c0; }
+.card.Expired { border-color: #999; opacity: 0.6; }
+
+.reservation { background: #f3f3f3; padding: 8px; border-radius: 6px; }
+.hidden { display: none; }

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodLoop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>FoodLoop</h1>
+    <p>Share extra food. Waste less.</p>
+  </header>
+
+  <main>
+    <!-- 1. Who is using the app -->
+    <section class="box">
+      <h2>My Profile</h2>
+      <form id="profileForm">
+        <input id="userName" placeholder="Your name or organisation" required>
+        <input id="userPhone" type="tel" placeholder="10-digit phone number" pattern="[0-9]{10}" required>
+        <select id="userRole">
+          <option value="Provider">Provider (I give food)</option>
+          <option value="Recipient">Recipient (I collect food)</option>
+        </select>
+        <button type="submit">Save Profile</button>
+      </form>
+      <p id="profileText"></p>
+    </section>
+
+    <!-- 2. Add food (only shown to providers) -->
+    <section class="box" id="addSection">
+      <h2>Add Surplus Food</h2>
+      <form id="foodForm">
+        <input id="foodName" placeholder="Food name" required>
+        <select id="foodCategory">
+          <option>Cooked Meal</option>
+          <option>Bakery</option>
+          <option>Fruits and Vegetables</option>
+          <option>Packaged Food</option>
+        </select>
+        <input id="foodQuantity" type="number" min="1" step="1" placeholder="Portions" required>
+        <input id="foodLocation" placeholder="Pickup location" required>
+        <label>Collect before
+          <input id="foodDeadline" type="datetime-local" required>
+        </label>
+        <button type="submit">Add Food</button>
+      </form>
+    </section>
+
+    <p id="message"></p>
+
+    <!-- 3. Statistics -->
+    <section class="stats">
+      <div><strong id="totalCount">0</strong>Listings</div>
+      <div><strong id="availableCount">0</strong>Portions available</div>
+      <div><strong id="reservedCount">0</strong>Portions reserved</div>
+      <div><strong id="collectedCount">0</strong>Portions collected</div>
+      <div><strong id="expiredCount">0</strong>Expired listings</div>
+    </section>
+
+    <!-- 4. Search and filter -->
+    <section class="box filters">
+      <input id="searchInput" placeholder="Search food or location">
+      <select id="categoryFilter">
+        <option>All</option>
+        <option>Cooked Meal</option>
+        <option>Bakery</option>
+        <option>Fruits and Vegetables</option>
+        <option>Packaged Food</option>
+      </select>
+      <select id="statusFilter">
+        <option>All</option>
+        <option>Available</option>
+        <option>Reserved</option>
+        <option>Collected</option>
+        <option>Expired</option>
+      </select>
+    </section>
+
+    <!-- 5. Food cards are created here by JavaScript -->
+    <section id="foodList"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
